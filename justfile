@@ -7,12 +7,12 @@ test:
     vx uv run --extra core --extra test python -m pytest tests -v
 
 lint:
-    vx uvx ruff check python tests examples ../../scripts/ci/check_dcc_mcp_wheel.py
-    vx uvx ruff format --check python tests examples ../../scripts/ci/check_dcc_mcp_wheel.py
+    vx uvx ruff check python tests examples tools
+    vx uvx ruff format --check python tests examples tools
 
 format:
-    vx uvx ruff check --fix python tests examples ../../scripts/ci/check_dcc_mcp_wheel.py
-    vx uvx ruff format python tests examples ../../scripts/ci/check_dcc_mcp_wheel.py
+    vx uvx ruff check --fix python tests examples tools
+    vx uvx ruff format python tests examples tools
 
 check-example:
     vx uvx ruff check examples tests/test_native_tool_client.py
@@ -36,4 +36,4 @@ test-core core python:
 
 # Resolve only the wheel and published dependencies; no editable project install.
 test-wheel wheel core="0.20.41" python="3.11":
-    vx uv run --isolated --no-project --python {{python}} --with "{{wheel}}" --with "dcc-mcp-core=={{core}}" --with pytest --with requests --with pytest-timeout python ../../scripts/ci/check_dcc_mcp_wheel.py --tests tests
+    vx uv run --isolated --no-project --python {{python}} --with "{{wheel}}" --with "dcc-mcp-core=={{core}}" --with pytest --with requests --with pytest-timeout python tools/check_wheel.py --tests tests

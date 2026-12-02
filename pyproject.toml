@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "auroraview-dcc-mcp"
 version = "0.1.0"
-description = "Explicit shared tool contracts for AuroraView panels and DCC-MCP hosts"
+description = "Explicit shared tool and backend session contracts for AuroraView panels and DCC-MCP hosts"
 readme = "README.md"
 requires-python = ">=3.7"
 license = {text = "MIT"}
@@ -17,7 +17,8 @@ core = ["dcc-mcp-core>=0.20.25,<0.21"]
 test = ["pytest>=7", "pytest-timeout>=2", "requests>=2.27"]
 
 [project.urls]
-Source = "https://github.com/try-auroraview/auroraview/tree/main/packages/auroraview-dcc-mcp"
+Repository = "https://github.com/try-auroraview/auroraview-dcc-mcp"
+Issues = "https://github.com/try-auroraview/auroraview-dcc-mcp/issues"
 Documentation = "https://try-auroraview.github.io/auroraview/guide/dcc-mcp"
 
 [tool.hatch.build.targets.wheel]

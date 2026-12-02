@@ -16,14 +16,21 @@ Schema validation is shared by the UI and agent entry points.
 Schemas use Draft 7 (the default), 2019-09 or 2020-12 object declarations with
 local references. Older/unknown dialects and remote schema retrieval are refused.
 
-## Install the preview
+## Install
 
-Download the wheel and `SHA256SUMS` from the
-[preview release](https://github.com/try-auroraview/auroraview/releases/tag/auroraview-dcc-mcp-v0.1.0-preview.1),
+Download the wheel and `SHA256SUMS` from
+[`try-auroraview/auroraview-dcc-mcp` Releases](https://github.com/try-auroraview/auroraview-dcc-mcp/releases),
 verify the downloaded bytes against that checksum, then install the wheel with
-`vx uv pip install --python <host-python> "<wheel-path>[core]"`. This GitHub
-preview is separate from PyPI publication. Pin its artifact and checksum in the
-host package manifest.
+`vx uv pip install --python <host-python> "<wheel-path>[core]"` (or install
+without `[core]` when only borrowing an existing `BackendSession` or `ToolSet`).
+
+## Borrow an existing backend (`BackendSession`)
+
+`BackendSession.borrow(invoke_tool=..., list_tools=..., subscribe=...)` wraps an
+existing backend port synchronously on its owner thread without starting a server
+or background loop, returning `Connection` handles with explicit `dispose()` and
+`BackendCleanupError` retry ownership. `BackendSession.own(..., stop=...)` owns
+an explicit runtime stop callback.
 
 ## Share an explicit capability
 

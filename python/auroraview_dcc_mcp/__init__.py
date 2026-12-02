@@ -4,12 +4,16 @@ Importing this package does not import AuroraView, Qt, a host SDK, or DCC-MCP
 Core. Core is loaded only by ``ToolSet.attach``.
 """
 
+from .backend import BackendCleanupError, BackendSession, Connection
 from .contracts import CleanupError, ClosedError, ContractError, ThreadError, Tool
 from .runtime import ToolSession, ToolSet, UIBinding
 
 __all__ = [
+    "BackendCleanupError",
+    "BackendSession",
     "CleanupError",
     "ClosedError",
+    "Connection",
     "ContractError",
     "ThreadError",
     "Tool",

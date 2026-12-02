@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    name: Contracts (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install pytest pytest-timeout requests "jsonschema>=4.0,<5" "dcc-mcp-core>=0.20.25,<0.21"
+      - name: Run unit and contract tests
+        env:
+          PYTHONPATH: python
+        run: pytest tests -v
+
+  wheel:
+    name: Lint, Build, and Isolated Wheel Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install build==1.2.2 hatchling==1.27.0 ruff==0.11.13
+      - name: Check lint and formatting
+        run: |
+          ruff check python tests examples tools
+          ruff format --check python tests examples tools
+      - name: Build wheel and sdist
+        run: python -m build --no-isolation --outdir dist .
+      - name: Consume installed wheel outside checkout
+        run: |
+          wheel=$(ls dist/*.whl | head -n 1)
+          python -m venv .wheel-env
+          .wheel-env/bin/python -m pip install "$wheel" "dcc-mcp-core>=0.20.25,<0.21" pytest pytest-timeout requests
+          .wheel-env/bin/python tools/check_wheel.py --tests tests
+      - uses: actions/upload-artifact@v4
+        with:
+          name: auroraview-dcc-mcp-dist
+          path: dist/*
+          if-no-files-found: error
